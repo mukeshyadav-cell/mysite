@@ -35,7 +35,7 @@ export default async function decorate(block) {
       });
   };
 
-  const placeholders = await getPlaceholders();
+  const placeholders = await fetchPlaceholders();
   const allLabel = placeholders.allFilter || 'All';
 
   [allLabel, ...new Set(items.map((i) => i.difficulty))].forEach((level) => {
