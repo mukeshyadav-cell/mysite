@@ -25,3 +25,15 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+/* Variant: Cards (dark) */
+.cards.dark > ul > li {
+  background-color: #1e1e24;
+  border-color: #33333d;
+  color: #f5f5f7;
+}
+
+/* Variant: Cards (wide) */
+.cards.wide > ul {
+  grid-template-columns: 1fr;
+}
