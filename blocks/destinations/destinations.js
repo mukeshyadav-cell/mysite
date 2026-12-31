@@ -1,3 +1,5 @@
+import { fetchPlaceholders } from '../../scripts/placeholders.js';
+
 export default async function decorate(block) {
   // 1. Read the JSON URL authored inside the block cell
   const link = block.querySelector('a');
@@ -33,11 +35,14 @@ export default async function decorate(block) {
       });
   };
 
-  ['All', ...new Set(items.map((i) => i.difficulty))].forEach((level) => {
+  const placeholders = await getPlaceholders();
+  const allLabel = placeholders.allFilter || 'All';
+
+  [allLabel, ...new Set(items.map((i) => i.difficulty))].forEach((level) => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.textContent = level;
-    btn.addEventListener('click', () => renderCards(level));
+    btn.addEventListener('click', () => renderCards(level === allLabel ? 'All' : level));
     filterBar.append(btn);
   });
 
