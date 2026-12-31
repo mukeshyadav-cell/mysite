@@ -1,17 +1,17 @@
 import { fetchPlaceholders } from '../../scripts/placeholders.js';
 
 export default async function decorate(block) {
-  // 1. Read the JSON URL authored inside the block cell
   const link = block.querySelector('a');
   const jsonUrl = link ? link.href : '/data/destinations.json?sheet=data';
 
-  // 2. Fetch the live sheet data
-  const resp = await fetch(jsonUrl);
+  const [resp, placeholders] = await Promise.all([
+    fetch(jsonUrl),
+    fetchPlaceholders(),
+  ]);
   const json = await resp.json();
-  // Support both single-sheet (json.data) and multi-sheet (json.data.data)
   const items = Array.isArray(json.data) ? json.data : (json.data?.data || []);
+  const allLabel = placeholders.allFilter || 'All';
 
-  // 3. Build a difficulty filter bar + card list
   const filterBar = document.createElement('div');
   filterBar.className = 'destinations-filters';
 
@@ -34,9 +34,6 @@ export default async function decorate(block) {
         list.append(li);
       });
   };
-
-  const placeholders = await fetchPlaceholders();
-  const allLabel = placeholders.allFilter || 'All';
 
   [allLabel, ...new Set(items.map((i) => i.difficulty))].forEach((level) => {
     const btn = document.createElement('button');
