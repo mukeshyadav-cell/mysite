@@ -1,4 +1,3 @@
-
 /**
  * Fetches placeholders from /placeholders.json
  * and caches the promise so multiple blocks share a single network request.
