@@ -1,0 +1,43 @@
+.accordion details {
+    border: 1px solid #dadada;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.accordion summary {
+    padding: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f8f8;
+}
+
+.accordion summary::after {
+    content: '+';
+    font-size: 1.25rem;
+    transition: transform 0.2s ease;
+}
+
+.accordion details[open] summary::after {
+    content: '−';
+}
+
+.accordion .accordion-item-body {
+    padding: 16px;
+    border-top: 1px solid #dadada;
+}
+
+/* Variant: Accordion (dark) */
+.accordion.dark details {
+    background-color: #1e1e24;
+    border-color: #33333d;
+    color: #f5f5f7;
+}
+
+.accordion.dark summary {
+    background-color: #282830;
+}
