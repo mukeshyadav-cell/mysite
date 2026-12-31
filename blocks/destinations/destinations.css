@@ -1,0 +1,44 @@
+.destinations-filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.destinations-filters button {
+    padding: 6px 14px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.destinations-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.destination-card {
+    border: 1px solid #dadada;
+    border-radius: 8px;
+    padding: 16px;
+    background: #fff;
+}
+
+.destination-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: #eef4ff;
+    color: #1a56db;
+}
+
+.destination-region {
+    font-size: 0.875rem;
+    color: #666;
+    margin-top: 4px;
+}
