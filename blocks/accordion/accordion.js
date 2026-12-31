@@ -1,3 +1,5 @@
+import { createOptimizedPicture } from '../../scripts/aem.js';
+
 export default function decorate(block) {
   [...block.children].forEach((row) => {
     // 1. Extract the two cells authored in DA (Question | Answer)
@@ -16,5 +18,11 @@ export default function decorate(block) {
     // 3. Assemble and replace the raw table row
     details.append(summary, bodyCell);
     row.replaceWith(details);
+  });
+
+  // 4. Optimize any images placed inside accordion answers
+  block.querySelectorAll('img').forEach((img) => {
+    const pic = img.closest('picture') || img;
+    pic.replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]));
   });
 }
